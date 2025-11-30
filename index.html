@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gender-Responsive Support — Domestic Violence Resources</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ 
+ <script>
+  // Check if logged in
+  if (localStorage.getItem("loggedIn") !== "true") {
+    alert("You must log in first!");
+    window.location.href = "index.html";
+  }
+</script>
+
+
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Gender-Responsive Support</h1>
+      <p class="tagline">Resources, legal help, counselling and safety planning for survivors of domestic violence.</p>
+      <nav class="role-nav" aria-label="Quick role links">
+        <button data-role="survivor" class="role-btn">Victim / Survivor</button>
+        <button data-role="counsellor" class="role-btn">Counsellor</button>
+        <button data-role="legal" class="role-btn">Legal Advisor</button>
+        <button data-role="admin" class="role-btn">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="quick-actions" class="card">
+      <h2>Quick Actions</h2>
+      <div class="actions">
+        <button id="emergencyBtn" class="emergency">Emergency Help — Call Local Helpline</button>
+        <button id="safetyPlanBtn">Create a Quick Safety Plan</button>
+        <button id="connectBtn">Connect to Counselling (Chat)</button>
+      </div>
+      <p class="muted">If you are in immediate danger, call your local emergency services first.</p>
+    </section>
+
+    <section id="resources" class="card">
+      <h2>Resources</h2>
+      <div class="grid">
+        <article>
+          <h3>Legal Rights</h3>
+          <p>Information about protection orders, how to document abuse, and how to seek legal aid.</p>
+          <button class="open-accordion" data-target="legal-list">View legal resources</button>
+          <div id="legal-list" class="accordion">
+            <ul>
+              <li>How to apply for protective/restraining orders</li>
+              <li>Steps to document abuse (photos, messages, medical records)</li>
+              <li>Free legal aid clinics &amp; pro bono services (sample contact list)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <h3>Counselling &amp; Support</h3>
+          <p>Find counselors, peer support groups, and hotlines for emotional and psychological support.</p>
+          <button id="findCounsellorBtn">Find a counsellor near you</button>
+        </article>
+
+        <article>
+          <h3>Health &amp; Safety</h3>
+          <p>Information on injury care, mental health resources, reproductive health, and child safety.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="role-panel" class="card">
+      <h2 id="role-title">You're viewing: Public</h2>
+      <div id="role-content">
+        <p>Select a role above to see role-specific features (Admin, Victim/Survivor, Counsellor, Legal Advisor).</p>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact / Connect</h2>
+      <form id="contactForm" class="form">
+        <label>
+          Your role
+          <select id="contactRole" name="role">
+            <option value="survivor">Victim / Survivor</option>
+            <option value="counsellor">Counsellor</option>
+            <option value="legal">Legal Advisor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>
+          Name (or pseudonym)
+          <input id="name" name="name" placeholder="Optional" />
+        </label>
+        <label>
+          Message
+          <textarea id="message" name="message" required placeholder="How can we help?"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Send</button>
+          <button id="clearBtn" type="button" class="secondary">Clear</button>
+        </div>
+      </form>
+      <div id="formMessage" class="notice" aria-live="polite"></div>
+    </section>
+
+    <section id="privacy" class="card">
+      <h2>Privacy &amp; Safety Notes</h2>
+      <p class="muted">This sample site is for demonstration only. In a production app, do not store identifiable survivor data without secure encryption, and always include clear consent, safe-exit features, and strong authentication for admin/counsellor/legal users.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; 2025 Gender-Responsive Support — Demo. Not a substitute for professional help.</small>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="closeModal" class="close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+<button id="logoutBtn">Logout</button>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("username"); // optional
+  window.location.href = "index.html";
+});
+</script>
+<link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</body>
+</html>
